@@ -7,6 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xwo6f"]
 size = Vector2(1301, 73)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fw4w5"]
+size = Vector2(72, 684.5)
+
 [node name="mundo" type="Node2D" unique_id=1190733393]
 script = ExtResource("1_6ba58")
 
@@ -23,8 +26,20 @@ offset_right = 1226.0
 offset_bottom = 581.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="suelo" unique_id=292127359]
-position = Vector2(621, 577)
+position = Vector2(577, 577)
 shape = SubResource("RectangleShape2D_xwo6f")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="suelo" unique_id=1555486005]
+position = Vector2(528, -185)
+shape = SubResource("RectangleShape2D_xwo6f")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="suelo" unique_id=681072437]
+position = Vector2(-67, 195)
+shape = SubResource("RectangleShape2D_fw4w5")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="suelo" unique_id=1884653664]
+position = Vector2(1030, 197)
+shape = SubResource("RectangleShape2D_fw4w5")
 
 [node name="Cursor" type="Sprite2D" parent="." unique_id=846498127]
 modulate = Color(1, 1, 1, 0.49019608)
@@ -32,3 +47,15 @@ position = Vector2(0, 12)
 texture = ExtResource("2_lgngo")
 centered = false
 hframes = 16
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=589956078]
+
+[node name="ContadorHUD" type="Label" parent="CanvasLayer" unique_id=1875519671]
+offset_left = 411.0
+offset_top = 4.0
+offset_right = 515.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.16745225, 0.16728893, 0, 1)
+theme_override_colors/font_outline_color = Color(18.892157, 18.892157, 18.892157, 1)
+theme_override_font_sizes/font_size = 21
+text = "Bloques: 0"

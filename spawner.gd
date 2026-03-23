@@ -18,15 +18,24 @@ var tamano_grid = 32
 var fisica_activa = false 
 
 @onready var cursor = $Cursor
+@onready var contador_hud = $CanvasLayer/ContadorHUD 
 
 func _ready():
 	seleccionar_bloque(0)
 
 func _process(_delta):
+	# (Aquí está tu código actual del cursor que sigue al ratón)
 	var mouse_pos = get_global_mouse_position()
 	var celda_x = floor(mouse_pos.x / tamano_grid) * tamano_grid
 	var celda_y = floor(mouse_pos.y / tamano_grid) * tamano_grid
 	cursor.position = Vector2(celda_x, celda_y)
+	
+	# --- NUEVO CÓDIGO DEL CONTADOR ---
+	# get_node_count_in_group es extremadamente rápido para la CPU
+	var cantidad_bloques = get_tree().get_node_count_in_group("bloques")
+	
+	# Actualizamos el texto en pantalla
+	contador_hud.text = "Bloques: " + str(cantidad_bloques)
 
 func _unhandled_input(event):
 	if event is InputEventKey and event.keycode == KEY_SPACE and event.pressed and not event.is_echo():

@@ -23,7 +23,9 @@ window/stretch/mode="canvas_items"
 
 [physics]
 
+2d/physics_engine="GodotPhysics2D"
 3d/physics_engine="Jolt Physics"
+2d/sleep_threshold_linear=20.0
 
 [rendering]
 
