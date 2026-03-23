@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dhifxb12eu2kq"]
+
+[ext_resource type="Script" uid="uid://chpyddmoth6j1" path="res://spawner.gd" id="1_6ba58"]
+[ext_resource type="Texture2D" uid="uid://dqj80h4437c8x" path="res://backgroundDesert.png" id="2_fw4w5"]
+[ext_resource type="Texture2D" uid="uid://btpdfa5e1ypvq" path="res://bricks.png" id="2_lgngo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xwo6f"]
+size = Vector2(1301, 73)
+
+[node name="mundo" type="Node2D" unique_id=1190733393]
+script = ExtResource("1_6ba58")
+
+[node name="Fondo" type="Sprite2D" parent="." unique_id=1623164956]
+position = Vector2(480, 281)
+texture = ExtResource("2_fw4w5")
+
+[node name="suelo" type="StaticBody2D" parent="." unique_id=825735185]
+
+[node name="ColorRect" type="ColorRect" parent="suelo" unique_id=376061559]
+offset_left = -58.0
+offset_top = 541.0
+offset_right = 1226.0
+offset_bottom = 581.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="suelo" unique_id=292127359]
+position = Vector2(621, 577)
+shape = SubResource("RectangleShape2D_xwo6f")
+
+[node name="Cursor" type="Sprite2D" parent="." unique_id=846498127]
+modulate = Color(1, 1, 1, 0.49019608)
+position = Vector2(0, 12)
+texture = ExtResource("2_lgngo")
+centered = false
+hframes = 16

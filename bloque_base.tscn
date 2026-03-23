@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://v8rcnvqmo0fh"]
+
+[ext_resource type="Texture2D" uid="uid://btpdfa5e1ypvq" path="res://bricks.png" id="1_ciova"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k7ubg"]
+size = Vector2(32, 32)
+
+[node name="BloqueBase" type="RigidBody2D" unique_id=2108096792]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=733536455]
+shape = SubResource("RectangleShape2D_k7ubg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=251653113]
+texture_filter = 1
+texture = ExtResource("1_ciova")
+hframes = 16
+frame = 2
+region_rect = Rect2(0, 0, 32, 32)
